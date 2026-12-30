@@ -1,0 +1,266 @@
+/* PickAdateWP Zero-Dependency Accessible Datepicker Stylesheet */
+.padwp-picker {
+    --padwp-accent: #2563eb;
+    --padwp-accent-contrast: #ffffff;
+    --padwp-radius: 10px;
+    --padwp-bg: #ffffff;
+    --padwp-surface: #f8fafc;
+    --padwp-border: #e2e8f0;
+    --padwp-text: #0f172a;
+    --padwp-muted: #64748b;
+    --padwp-disabled: #cbd5e1;
+    --padwp-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--padwp-bg);
+    color: var(--padwp-text);
+    border: 1px solid var(--padwp-border);
+    border-radius: var(--padwp-radius);
+    box-shadow: var(--padwp-shadow);
+    width: 320px;
+    max-width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    user-select: none;
+    line-height: 1.4;
+}
+
+.padwp-picker[data-padwp-theme="dark"] {
+    --padwp-bg: #0f172a;
+    --padwp-surface: #1e293b;
+    --padwp-border: #334155;
+    --padwp-text: #f8fafc;
+    --padwp-muted: #94a3b8;
+    --padwp-disabled: #475569;
+    --padwp-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+    .padwp-picker[data-padwp-theme="auto"] {
+        --padwp-bg: #0f172a;
+        --padwp-surface: #1e293b;
+        --padwp-border: #334155;
+        --padwp-text: #f8fafc;
+        --padwp-muted: #94a3b8;
+        --padwp-disabled: #475569;
+        --padwp-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+}
+
+.padwp-picker.padwp-mode-popup {
+    position: absolute;
+    z-index: 99999;
+    display: none;
+}
+
+.padwp-picker.padwp-mode-popup.is-open {
+    display: block;
+}
+
+.padwp-picker.padwp-mode-inline {
+    position: relative;
+    display: block;
+    margin-top: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.padwp-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.padwp-nav-btn {
+    appearance: none;
+    background: var(--padwp-surface);
+    color: var(--padwp-text);
+    border: 1px solid var(--padwp-border);
+    border-radius: calc(var(--padwp-radius) * 0.7);
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+.padwp-nav-btn:hover,
+.padwp-nav-btn:focus-visible {
+    border-color: var(--padwp-accent);
+    color: var(--padwp-accent);
+    outline: none;
+}
+
+.padwp-month-label {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.padwp-year-select {
+    background: var(--padwp-surface);
+    color: var(--padwp-text);
+    border: 1px solid var(--padwp-border);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.padwp-weekdays,
+.padwp-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.padwp-weekday {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--padwp-muted);
+    padding: 4px 0;
+    text-transform: uppercase;
+}
+
+.padwp-day {
+    appearance: none;
+    background: transparent;
+    color: var(--padwp-text);
+    border: 1px solid transparent;
+    border-radius: calc(var(--padwp-radius) * 0.75);
+    height: 36px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.padwp-day:hover:not(:disabled) {
+    background: var(--padwp-surface);
+    border-color: var(--padwp-accent);
+}
+
+.padwp-day:focus-visible {
+    outline: 2px solid var(--padwp-accent);
+    outline-offset: 1px;
+}
+
+.padwp-day.is-today {
+    border-color: var(--padwp-accent);
+    font-weight: 700;
+}
+
+.padwp-day.is-selected,
+.padwp-day.is-range-start,
+.padwp-day.is-range-end {
+    background: var(--padwp-accent) !important;
+    color: var(--padwp-accent-contrast) !important;
+    border-color: var(--padwp-accent) !important;
+    font-weight: 700;
+}
+
+.padwp-day.is-in-range {
+    background: color-mix(in srgb, var(--padwp-accent) 16%, transparent);
+    color: var(--padwp-text);
+}
+
+.padwp-day:disabled {
+    color: var(--padwp-disabled);
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: 0.65;
+}
+
+.padwp-day-empty {
+    height: 36px;
+}
+
+.padwp-slots-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--padwp-border);
+}
+
+.padwp-slots-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--padwp-muted);
+    margin: 0 0 8px;
+}
+
+.padwp-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.padwp-slot-btn {
+    appearance: none;
+    background: var(--padwp-surface);
+    color: var(--padwp-text);
+    border: 1px solid var(--padwp-border);
+    border-radius: calc(var(--padwp-radius) * 0.7);
+    padding: 7px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+}
+
+.padwp-slot-btn:hover:not(:disabled) {
+    border-color: var(--padwp-accent);
+    color: var(--padwp-accent);
+}
+
+.padwp-slot-btn.is-selected {
+    background: var(--padwp-accent);
+    color: var(--padwp-accent-contrast);
+    border-color: var(--padwp-accent);
+}
+
+.padwp-slot-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.padwp-slot-cap {
+    display: block;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.padwp-status-msg {
+    font-size: 12px;
+    color: var(--padwp-muted);
+    text-align: center;
+    padding: 8px 0;
+}
+
+.padwp-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--padwp-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--padwp-muted);
+}
